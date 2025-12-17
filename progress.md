@@ -10,4 +10,4 @@
 ## Mise à jour (aujourd’hui)
 - ✅ Diagramme de classes UML réalisé sur draw.io (entités + associations + cardinalités).
 - ✅ Export du diagramme (PNG/PDF) et ajout des fichiers dans le dépôt Git (dossier `docs/`).
-- 🔜 Prochaine étape : inspection de `datas.php` puis création du script d’import (`scripts/import.php`) pour alimenter la base.
+- ✅ Contrainte respectée : 1 fichier PHP par classe, nom du fichier = nom de la classe.
