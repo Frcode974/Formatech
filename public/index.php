@@ -57,8 +57,22 @@ switch ($route) {
     break;
 
   case 'modules':
+    $pdo = require __DIR__ . '/../config/db.php';
+    require __DIR__ . '/../src/Repository/ModuleRepository.php';
+    $repo = new ModuleRepository($pdo);
+    $modules  = $repo->findAll();
     echo '<h1>Liste des modules</h1>';
-    echo '<p>À faire (FP1).</p>';
+    echo '<p>Nobre de modules : ' . count($modules) . '</p>';
+    if (count($modules) === 0) {
+    echo '<p>Aucun module.</p>';
+    } else {
+    echo '<ul>';
+    foreach ($modules as $m) {
+    echo '<li>' . htmlspecialchars($m['nom'], ENT_QUOTES, 'UTF-8') .
+         ' (' . (int)$m['duree_heures'] . 'h)</li>';
+    }
+    echo '</ul>';
+    }
     break;
 
   default:
