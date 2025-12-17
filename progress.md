@@ -9,7 +9,7 @@
 
 ## Mise à jour (aujourd’hui)
 - ✅ Socle technique validé : Git + schéma SQL importé + PDO OK + Carbon OK.
-- ⏳ Prochaine tâche : réaliser le diagramme de classes (UML) avec StarUML et l’ajouter aux livrables (export image/PDF).
+- ⏳ Prochaine tâche : réaliser le diagramme de classes (UML) avec Draw.io et l’ajouter aux livrables (export image/PDF).
 
 ## Prochaine étape (Jour 2)
 - Inspecter `datas.php` puis écrire `scripts/import.php` pour importer les données en base.
