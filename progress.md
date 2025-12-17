@@ -8,9 +8,6 @@
 - Connexion PDO MySQL configurée : `config/db.php` + test fonctionnel : `public/test_db.php` (DB OK).
 
 ## Mise à jour (aujourd’hui)
-- ✅ Socle technique validé : Git + schéma SQL importé + PDO OK + Carbon OK.
-- ⏳ Prochaine tâche : réaliser le diagramme de classes (UML) avec Draw.io et l’ajouter aux livrables (export image/PDF).
-
-## Prochaine étape (Jour 2)
-- Inspecter `datas.php` puis écrire `scripts/import.php` pour importer les données en base.
-- Début FP1 : affichage + CRUD Formations/Modules + associations.
+- ✅ Diagramme de classes UML réalisé sur draw.io (entités + associations + cardinalités).
+- ✅ Export du diagramme (PNG/PDF) et ajout des fichiers dans le dépôt Git (dossier `docs/`).
+- 🔜 Prochaine étape : inspection de `datas.php` puis création du script d’import (`scripts/import.php`) pour alimenter la base.
