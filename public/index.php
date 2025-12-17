@@ -1,0 +1,75 @@
+<?php 
+$route = isset($_GET['route']) ? $_GET['route'] : 'formations';
+function h($s) {return htmlspecialchars($s,ENT_QUOTES, 'UTF-8');}
+?>
+
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8>
+    <title>Formatech Futur</title>
+</head>
+
+<body>
+    <header>
+        <a href="?route=formations">Formations</a>
+        <a href="?route=modules">Modules</a>
+</header>
+
+<hr>
+
+<?php 
+switch ($route) {
+    case 'formations':
+        $pdo = require __DIR__ . '/../config/db.php';
+        require __DIR__ . '/../src/Repository/FormationRepository.php';
+        $repo = new FormationRepository($pdo);
+        $formations = $repo->findAll();
+        echo '<h1>Liste des formations</h1>';
+        echo '<p>Nombre de formations : ' .count($formations) . '</p>';
+        if (count($formations) === 0) {
+        echo '<p>Aucune formation pour le moment.</p>';
+        break;}
+
+        echo '<table border="1" cellpading="6" cellspacing="0">';
+        echo '<thead><tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Abréviation</th>
+        <th>Durée (mois)</th>
+        <th>Niveau RNCP</th>
+        <th>Public</th>
+        </thr></thead><tbody>';
+
+         foreach ($formations as $f) {
+      echo '<tr>';
+      echo '<td>' . h($f['id'] ?? '') . '</td>';
+      echo '<td>' . h($f['nom'] ?? '') . '</td>';
+      echo '<td>' . h($f['abreviation'] ?? '') . '</td>';
+      echo '<td>' . h($f['duree_mois'] ?? '') . '</td>';
+      echo '<td>' . h($f['niveau_rncp'] ?? '') . '</td>';
+      echo '<td>' . ((int)($f['is_public'] ?? 0) === 1 ? 'Oui' : 'Non') . '</td>';
+      echo '</tr>';
+    }
+
+    echo '</tbody></table>';
+    break;
+
+  case 'modules':
+    echo '<h1>Liste des modules</h1>';
+    echo '<p>À faire (FP1).</p>';
+    break;
+
+  default:
+    http_response_code(404);
+    echo '<h1>404 - Page introuvable</h1>';
+    echo '<p>Route inconnue : ' . h($route) . '</p>';
+    break;
+}
+
+
+?>
+</body>
+</html>
+
