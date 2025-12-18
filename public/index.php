@@ -21,12 +21,14 @@ function h($s) {return htmlspecialchars($s,ENT_QUOTES, 'UTF-8');}
 
 <?php 
 switch ($route) {
+
     case 'formations':
         $pdo = require __DIR__ . '/../config/db.php';
         require __DIR__ . '/../src/Repository/FormationRepository.php';
         $repo = new FormationRepository($pdo);
         $formations = $repo->findAll();
         echo '<h1>Liste des formations</h1>';
+        echo '<p><a href="?route=formation-create">+ Créer une formation</a></p>';
         echo '<p>Nombre de formations : ' .count($formations) . '</p>';
         if (count($formations) === 0) {
         echo '<p>Aucune formation pour le moment.</p>';
@@ -56,6 +58,7 @@ switch ($route) {
     echo '</tbody></table>';
     break;
 
+
   case 'modules':
     $pdo = require __DIR__ . '/../config/db.php';
     require __DIR__ . '/../src/Repository/ModuleRepository.php';
@@ -75,6 +78,31 @@ switch ($route) {
     }
     break;
 
+
+  case 'formation-create' :
+    $pdo = require __DIR__ . '/../config/db.php';
+    require __DIR__ . '/../src/Repository/FormationRepository.php';
+    $repo = new FormationRepository($pdo);
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+      $repo->create($_POST);
+      header('Location: ?route=formations');
+      exit; }  
+    
+   echo '<h1>Créer une formation</h1>';
+
+    echo '<form method="post">';
+    echo '<p><label>Nom<br><input name="nom" required></label></p>';
+    echo '<p><label>Abréviation<br><input name="abreviation" required></label></p>';
+    echo '<p><label>Durée (mois)<br><input type="number" name="duree_mois" min="1" required></label></p>';
+    echo '<p><label>Niveau RNCP<br><input name="niveau_rncp" required></label></p>';
+    echo '<p><label><input type="checkbox" name="is_public" value="1"> Formation publique</label></p>';
+    echo '<p><button type="submit">Créer</button></p>';
+    echo '</form>';
+
+    echo '<p><a href="?route=formations">Retour à la liste</a></p>';
+    break;
+
+    
   default:
     http_response_code(404);
     echo '<h1>404 - Page introuvable</h1>';
