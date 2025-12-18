@@ -7,13 +7,13 @@ function h($s) {return htmlspecialchars($s,ENT_QUOTES, 'UTF-8');}
 <html lang="fr">
 
 <head>
-    <meta charset="utf-8>
+    <meta charset="utf-8">
     <title>Formatech Futur</title>
 </head>
 
 <body>
     <header>
-        <a href="?route=formations">Formations</a>
+        <a href="?route=formations">Formations</a> |
         <a href="?route=modules">Modules</a>
 </header>
 
@@ -52,6 +52,7 @@ switch ($route) {
       echo '<td>' . h($f['duree_mois'] ?? '') . '</td>';
       echo '<td>' . h($f['niveau_rncp'] ?? '') . '</td>';
       echo '<td>' . ((int)($f['is_public'] ?? 0) === 1 ? 'Oui' : 'Non') . '</td>';
+      echo '<td><a href="?route=formation-delete&id=' . h($f['id']) . '" onclick="return confirm(\'Supprimer cette formation ?\')">Supprimer</a></td>';
       echo '</tr>';
     }
 
@@ -125,6 +126,20 @@ switch ($route) {
 
     echo '<p><a href="?route=modules">Retour</a></p>';
     break;
+
+  case 'formation-delete':
+    $pdo = require __DIR__ . '/../config/db.php';
+    require __DIR__ . '/../src/Repository/FormationRepository.php';
+
+    $repo = new FormationRepository($pdo);
+
+    $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+    if ($id > 0) {
+        $repo->delete($id);
+    }
+
+    header('Location: ?route=formations');
+    exit;
 
     
   default:
