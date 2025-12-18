@@ -169,7 +169,7 @@ switch ($route)
     header('Location: ?route=modules');
     exit;
 
- case 'formation-show':
+  case 'formation-show':
     $pdo = require __DIR__ . '/../config/db.php';
     require __DIR__ . '/../src/Repository/FormationRepository.php';
     require __DIR__ . '/../src/Repository/ModuleRepository.php';
@@ -196,7 +196,7 @@ switch ($route)
     echo "<h1>Détail formation</h1>";
     echo "<p><strong>Nom :</strong> " . h($formation['nom']) . "</p>";
     echo "<p><strong>Abréviation :</strong> " . h($formation['abreviation']) . "</p>";
-
+    echo '<p><a href="?route=formation-edit&id=' . h($id) . '">Modifier cette formation</a></p>';
     echo "<h2>Modules associés</h2>";
 
     if (count($modulesAssocies) === 0) {
@@ -205,9 +205,9 @@ switch ($route)
         echo "<ul>";
         foreach ($modulesAssocies as $m) {
             echo "<li>";
-echo h($m['nom']) . " (" . (int)$m['duree_heures'] . "h) ";
-echo '<a href="?route=formation-remove-module&id=' . h($id) . '&module_id=' . h($m['id']) . '" onclick="return confirm(\'Retirer ce module ?\');">Retirer</a>';
-echo "</li>";
+            echo h($m['nom']) . " (" . (int)$m['duree_heures'] . "h) ";
+            echo '<a href="?route=formation-remove-module&id=' . h($id) . '&module_id=' . h($m['id']) . '" onclick="return confirm(\'Retirer ce module ?\');">Retirer</a>';
+            echo "</li>";
         }
         echo "</ul>";
     }
@@ -260,6 +260,48 @@ echo "</li>";
 
     header('Location: ?route=formation-show&id=' . $formationId);
     exit;
+  
+  
+  case 'formation-edit':
+    $pdo = require __DIR__ . '/../config/db.php';
+    require __DIR__ . '/../src/Repository/FormationRepository.php';
+
+    $repo = new FormationRepository($pdo);
+
+    $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+    if ($id <= 0) {
+        echo "<p>ID invalide</p>";
+        break;
+    }
+
+    $formation = $repo->findById($id);
+    if (!$formation) {
+        echo "<p>Formation introuvable</p>";
+        break;
+    }
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $repo->update($id, $_POST);
+        header('Location: ?route=formation-show&id=' . $id);
+        exit;
+    }
+
+    echo '<h1>Modifier une formation</h1>';
+
+    echo '<form method="post">';
+    echo '<p><label>Nom<br><input name="nom" required value="' . h($formation['nom']) . '"></label></p>';
+    echo '<p><label>Abréviation<br><input name="abreviation" required value="' . h($formation['abreviation']) . '"></label></p>';
+    echo '<p><label>Durée (mois)<br><input type="number" name="duree_mois" min="1" required value="' . h($formation['duree_mois']) . '"></label></p>';
+    echo '<p><label>Niveau RNCP<br><input name="niveau_rncp" required value="' . h($formation['niveau_rncp']) . '"></label></p>';
+
+    $checked = ((int)$formation['is_public'] === 1) ? 'checked' : '';
+    echo '<p><label><input type="checkbox" name="is_public" value="1" ' . $checked . '> Formation publique</label></p>';
+
+    echo '<p><button type="submit">Enregistrer</button></p>';
+    echo '</form>';
+
+    echo '<p><a href="?route=formation-show&id=' . h($id) . '">Annuler</a></p>';
+    break;
 
     
     default:

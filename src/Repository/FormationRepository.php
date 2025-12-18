@@ -77,5 +77,26 @@ public function removeModule(int $formationId, int $moduleId): void
     $stmt->execute(['fid' => $formationId, 'mid' => $moduleId]);
     }
 
+public function update(int $id, array $data): void
+{
+    $sql = "UPDATE formations
+            SET nom = :nom,
+                abreviation = :abreviation,
+                duree_mois = :duree_mois,
+                niveau_rncp = :niveau_rncp,
+                is_public = :is_public
+            WHERE id = :id";
+
+    $stmt = $this->pdo->prepare($sql);
+
+    $stmt->execute([
+        'id' => $id,
+        'nom' => trim($data['nom'] ?? ''),
+        'abreviation' => trim($data['abreviation'] ?? ''),
+        'duree_mois' => (int)($data['duree_mois'] ?? 0),
+        'niveau_rncp' => (string)($data['niveau_rncp'] ?? ''),
+        'is_public' => isset($data['is_public']) ? 1 : 0,
+    ]);
+}
 }
   
