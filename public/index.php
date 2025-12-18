@@ -24,37 +24,47 @@ switch ($route)
 {
 
   case 'formations':
-        $pdo = require __DIR__ . '/../config/db.php';
-        require __DIR__ . '/../src/Repository/FormationRepository.php';
-        $repo = new FormationRepository($pdo);
-        $formations = $repo->findAll();
-        echo '<h1>Liste des formations</h1>';
-        echo '<p><a href="?route=formation-create">+ Créer une formation</a></p>';
-        echo '<p>Nombre de formations : ' .count($formations) . '</p>';
-        if (count($formations) === 0) {
+    $pdo = require __DIR__ . '/../config/db.php';
+    require __DIR__ . '/../src/Repository/FormationRepository.php';
+
+    $repo = new FormationRepository($pdo);
+    $formations = $repo->findAll();
+
+    echo '<h1>Liste des formations</h1>';
+    echo '<p><a href="?route=formation-create">+ Créer une formation</a></p>';
+    echo '<p>Nombre de formations : ' . count($formations) . '</p>';
+
+    if (count($formations) === 0) {
         echo '<p>Aucune formation pour le moment.</p>';
-        break;}
+        break;
+    }
 
-        echo '<table border="1" cellpading="6" cellspacing="0">';
-        echo '<thead><tr>
-        <th>ID</th>
-        <th>Nom</th>
-        <th>Abréviation</th>
-        <th>Durée (mois)</th>
-        <th>Niveau RNCP</th>
-        <th>Public</th>
-        </thr></thead><tbody>';
+    echo '<table border="1" cellpadding="6" cellspacing="0">';
+    echo '<thead><tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Abréviation</th>
+            <th>Durée (mois)</th>
+            <th>Niveau RNCP</th>
+            <th>Public</th>
+            <th>Actions</th>
+          </tr></thead><tbody>';
 
-         foreach ($formations as $f) {
-      echo '<tr>';
-      echo '<td>' . h($f['id'] ?? '') . '</td>';
-      echo '<td>' . h($f['nom'] ?? '') . '</td>';
-      echo '<td>' . h($f['abreviation'] ?? '') . '</td>';
-      echo '<td>' . h($f['duree_mois'] ?? '') . '</td>';
-      echo '<td>' . h($f['niveau_rncp'] ?? '') . '</td>';
-      echo '<td>' . ((int)($f['is_public'] ?? 0) === 1 ? 'Oui' : 'Non') . '</td>';
-      echo '<td><a href="?route=formation-delete&id=' . h($f['id']) . '" onclick="return confirm(\'Supprimer cette formation ?\')">Supprimer</a></td>';
-      echo '</tr>';
+    foreach ($formations as $f) {
+        echo '<tr>';
+        echo '<td>' . h($f['id'] ?? '') . '</td>';
+        echo '<td>' . h($f['nom'] ?? '') . '</td>';
+        echo '<td>' . h($f['abreviation'] ?? '') . '</td>';
+        echo '<td>' . h($f['duree_mois'] ?? '') . '</td>';
+        echo '<td>' . h($f['niveau_rncp'] ?? '') . '</td>';
+        echo '<td>' . ((int)($f['is_public'] ?? 0) === 1 ? 'Oui' : 'Non') . '</td>';
+
+        echo '<td>';
+        echo '<a href="?route=formation-show&id=' . h($f['id']) . '">Détails</a> | ';
+        echo '<a href="?route=formation-delete&id=' . h($f['id']) . '" onclick="return confirm(\'Supprimer cette formation ?\');">Supprimer</a>';
+        echo '</td>';
+
+        echo '</tr>';
     }
 
     echo '</tbody></table>';
