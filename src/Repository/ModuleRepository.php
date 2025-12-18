@@ -13,7 +13,7 @@ class ModuleRepository
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function create(array $data): int
+public function create(array $data): int
     {
     $sql = "INSERT INTO modules (nom, duree_heures)
             VALUES (:nom, :duree_heures)";
@@ -27,4 +27,11 @@ class ModuleRepository
 
     return (int)$this->pdo->lastInsertId();
     }
+
+public function delete(int $id): void
+{
+    $sql = "DELETE FROM modules WHERE id = :id";
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute(['id' => $id]);
+}
 }

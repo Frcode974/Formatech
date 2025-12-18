@@ -73,8 +73,10 @@ switch ($route) {
     } else {
     echo '<ul>';
     foreach ($modules as $m) {
-    echo '<li>' . htmlspecialchars($m['nom'], ENT_QUOTES, 'UTF-8') .
-         ' (' . (int)$m['duree_heures'] . 'h)</li>';
+    echo '<li>';
+    echo h($m['nom']) . ' (' . (int)$m['duree_heures'] . 'h) ';
+    echo '<a href="?route=module-delete&id=' . h($m['id']) . '" onclick="return confirm(\'Supprimer ce module ?\');">Supprimer</a>';
+    echo '</li>';
     }
     echo '</ul>';
     }
@@ -140,6 +142,22 @@ switch ($route) {
 
     header('Location: ?route=formations');
     exit;
+  
+
+  case 'module-delete':
+    $pdo = require __DIR__ . '/../config/db.php';
+    require __DIR__ . '/../src/Repository/ModuleRepository.php';
+
+    $repo = new ModuleRepository($pdo);
+
+    $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+    if ($id > 0) {
+        $repo->delete($id);
+    }
+
+    header('Location: ?route=modules');
+    exit;
+
 
     
   default:
