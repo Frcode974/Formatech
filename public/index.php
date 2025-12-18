@@ -20,9 +20,10 @@ function h($s) {return htmlspecialchars($s,ENT_QUOTES, 'UTF-8');}
 <hr>
 
 <?php 
-switch ($route) {
+switch ($route) 
+{
 
-    case 'formations':
+  case 'formations':
         $pdo = require __DIR__ . '/../config/db.php';
         require __DIR__ . '/../src/Repository/FormationRepository.php';
         $repo = new FormationRepository($pdo);
@@ -158,13 +159,106 @@ switch ($route) {
     header('Location: ?route=modules');
     exit;
 
+ case 'formation-show':
+    $pdo = require __DIR__ . '/../config/db.php';
+    require __DIR__ . '/../src/Repository/FormationRepository.php';
+    require __DIR__ . '/../src/Repository/ModuleRepository.php';
+
+    $moduleRepo = new ModuleRepository($pdo);
+    $tousModules = $moduleRepo->findAll();
+
+    $repo = new FormationRepository($pdo);
+
+    $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+    if ($id <= 0) {
+        echo "<p>ID invalide</p>";
+        break;
+    }
+
+    $formation = $repo->findById($id);
+    if (!$formation) {
+        echo "<p>Formation introuvable</p>";
+        break;
+    }
+
+    $modulesAssocies = $repo->getModules($id);
+
+    echo "<h1>Détail formation</h1>";
+    echo "<p><strong>Nom :</strong> " . h($formation['nom']) . "</p>";
+    echo "<p><strong>Abréviation :</strong> " . h($formation['abreviation']) . "</p>";
+
+    echo "<h2>Modules associés</h2>";
+
+    if (count($modulesAssocies) === 0) {
+        echo "<p>Aucun module associé.</p>";
+    } else {
+        echo "<ul>";
+        foreach ($modulesAssocies as $m) {
+            echo "<li>";
+echo h($m['nom']) . " (" . (int)$m['duree_heures'] . "h) ";
+echo '<a href="?route=formation-remove-module&id=' . h($id) . '&module_id=' . h($m['id']) . '" onclick="return confirm(\'Retirer ce module ?\');">Retirer</a>';
+echo "</li>";
+        }
+        echo "</ul>";
+    }
+
+    echo "<h2>Ajouter un module</h2>";
+
+    echo '<form method="post" action="?route=formation-add-module&id=' . h($id) . '">';
+    echo '<select name="module_id" required>';
+
+    foreach ($tousModules as $m)
+    {
+        echo '<option value="' . h($m['id']) . '">' . h($m['nom']) . ' (' . (int)$m['duree_heures'] . 'h)</option>';
+    }
+
+    echo '</select> ';
+    echo '<button type="submit">Ajouter</button>';
+    echo '</form>';
+
+    echo '<p><a href="?route=formations">Retour</a></p>';
+    break;
+
+ case 'formation-add-module':
+    $pdo = require __DIR__ . '/../config/db.php';
+    require __DIR__ . '/../src/Repository/FormationRepository.php';
+
+    $repo = new FormationRepository($pdo);
+
+    $formationId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+    $moduleId = isset($_POST['module_id']) ? (int)$_POST['module_id'] : 0;
+
+    if ($formationId > 0 && $moduleId > 0) {
+        $repo->addModule($formationId, $moduleId);
+    }
+
+    header('Location: ?route=formation-show&id=' . $formationId);
+    exit;
+
+ case 'formation-remove-module':
+    $pdo = require __DIR__ . '/../config/db.php';
+    require __DIR__ . '/../src/Repository/FormationRepository.php';
+
+    $repo = new FormationRepository($pdo);
+
+    $formationId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+    $moduleId = isset($_GET['module_id']) ? (int)$_GET['module_id'] : 0;
+
+    if ($formationId > 0 && $moduleId > 0) {
+        $repo->removeModule($formationId, $moduleId);
+    }
+
+    header('Location: ?route=formation-show&id=' . $formationId);
+    exit;
 
     
-  default:
+    default:
     http_response_code(404);
     echo '<h1>404 - Page introuvable</h1>';
     echo '<p>Route inconnue : ' . h($route) . '</p>';
     break;
+
+  
 }
 
 
