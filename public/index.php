@@ -65,6 +65,7 @@ switch ($route) {
     $repo = new ModuleRepository($pdo);
     $modules  = $repo->findAll();
     echo '<h1>Liste des modules</h1>';
+    echo '<p><a href="?route=module-create">+ Créer un module</a></p>';
     echo '<p>Nobre de modules : ' . count($modules) . '</p>';
     if (count($modules) === 0) {
     echo '<p>Aucun module.</p>';
@@ -100,6 +101,29 @@ switch ($route) {
     echo '</form>';
 
     echo '<p><a href="?route=formations">Retour à la liste</a></p>';
+    break;
+
+  case 'module-create':
+    $pdo = require __DIR__ . '/../config/db.php';
+    require __DIR__ . '/../src/Repository/ModuleRepository.php';
+
+    $repo = new ModuleRepository($pdo);
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $repo->create($_POST);
+
+        header('Location: ?route=modules');
+        exit;
+    }
+
+    echo '<h1>Créer un module</h1>';
+    echo '<form method="post">';
+    echo '<p><label>Nom<br><input name="nom" required></label></p>';
+    echo '<p><label>Durée (heures)<br><input type="number" name="duree_heures" min="1" required></label></p>';
+    echo '<p><button type="submit">Créer</button></p>';
+    echo '</form>';
+
+    echo '<p><a href="?route=modules">Retour</a></p>';
     break;
 
     
