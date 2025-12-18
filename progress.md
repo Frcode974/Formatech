@@ -7,12 +7,14 @@
 - Création de la base `formatech` + import du schéma SQL : `sql/schema.sql` (tables : formations, modules, formation_module, salles).
 - Connexion PDO MySQL configurée : `config/db.php` + test fonctionnel : `public/test_db.php` (DB OK).
 
-## Mise à jour (aujourd’hui)
+## Jour 2 
 - ✅ Diagramme de classes UML réalisé sur draw.io (entités + associations + cardinalités).
 - ✅ Export du diagramme (PNG/PDF) et ajout des fichiers dans le dépôt Git (dossier `docs/`).
 - ✅ Contrainte respectée : 1 fichier PHP par classe, nom du fichier = nom de la classe.
-## Mise à jour (aujourd’hui)
 - ✅ FP1 : routeur minimal opérationnel (`public/index.php`) avec routes `formations` et `modules`.
 - ✅ Connexion DB centralisée via `config/db.php` (PDO OK).
 - ✅ Repository `FormationRepository` créé et testé (`findAll()`).
 - ✅ Intégration de la liste des formations dans la route `?route=formations` (affichage depuis la base).
+
+## JOUR 3 
+- ✅ Import des données depuis datas.php (formations, modules, associations formation_module).
