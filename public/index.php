@@ -86,6 +86,7 @@ switch ($route)
     foreach ($modules as $m) {
     echo '<li>';
     echo h($m['nom']) . ' (' . (int)$m['duree_heures'] . 'h) ';
+    echo '<a href="?route=module-edit&id=' . h($m['id']) . '">Modifier</a> | ';
     echo '<a href="?route=module-delete&id=' . h($m['id']) . '" onclick="return confirm(\'Supprimer ce module ?\');">Supprimer</a>';
     echo '</li>';
     }
@@ -301,6 +302,41 @@ switch ($route)
     echo '</form>';
 
     echo '<p><a href="?route=formation-show&id=' . h($id) . '">Annuler</a></p>';
+    break;
+
+  case 'module-edit':
+    $pdo = require __DIR__ . '/../config/db.php';
+    require __DIR__ . '/../src/Repository/ModuleRepository.php';
+
+    $repo = new ModuleRepository($pdo);
+
+    $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+    if ($id <= 0) {
+        echo "<p>ID invalide</p>";
+        break;
+    }
+
+    $module = $repo->findById($id);
+    if (!$module) {
+        echo "<p>Module introuvable</p>";
+        break;
+    }
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $repo->update($id, $_POST);
+        header('Location: ?route=modules');
+        exit;
+    }
+
+    echo '<h1>Modifier un module</h1>';
+
+    echo '<form method="post">';
+    echo '<p><label>Nom<br><input name="nom" required value="' . h($module['nom']) . '"></label></p>';
+    echo '<p><label>Durée (heures)<br><input type="number" name="duree_heures" min="1" required value="' . h($module['duree_heures']) . '"></label></p>';
+    echo '<p><button type="submit">Enregistrer</button></p>';
+    echo '</form>';
+
+    echo '<p><a href="?route=modules">Annuler</a></p>';
     break;
 
     

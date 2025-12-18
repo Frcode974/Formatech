@@ -34,4 +34,29 @@ public function delete(int $id): void
     $stmt = $this->pdo->prepare($sql);
     $stmt->execute(['id' => $id]);
 }
+
+public function update(int $id, array $data): void
+{
+    $sql = "UPDATE modules
+            SET nom = :nom,
+                duree_heures = :duree_heures
+            WHERE id = :id";
+
+    $stmt = $this->pdo->prepare($sql);
+
+    $stmt->execute([
+        'id' => $id,
+        'nom' => trim($data['nom'] ?? ''),
+        'duree_heures' => (int)($data['duree_heures'] ?? 0),
+    ]);
+}
+
+public function findById(int $id): ?array
+{
+    $sql = "SELECT * FROM modules WHERE id = :id";
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute(['id' => $id]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    return $row ?: null;
+}
 }
