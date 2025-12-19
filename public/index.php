@@ -240,7 +240,9 @@ switch ($route)
     $moduleId = isset($_POST['module_id']) ? (int)$_POST['module_id'] : 0;
 
     if ($formationId > 0 && $moduleId > 0) {
+      if (!$repo->hasModule($formationId, $moduleId)) {  
         $repo->addModule($formationId, $moduleId);
+    }
     }
 
     header('Location: ?route=formation-show&id=' . $formationId);

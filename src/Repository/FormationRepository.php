@@ -78,7 +78,7 @@ public function removeModule(int $formationId, int $moduleId): void
     }
 
 public function update(int $id, array $data): void
-{
+    {
     $sql = "UPDATE formations
             SET nom = :nom,
                 abreviation = :abreviation,
@@ -97,6 +97,16 @@ public function update(int $id, array $data): void
         'niveau_rncp' => (string)($data['niveau_rncp'] ?? ''),
         'is_public' => isset($data['is_public']) ? 1 : 0,
     ]);
-}
+    }
+
+public function hasModule(int $formationId, int $moduleId): bool
+    {
+    $sql = "SELECT 1 FROM formation_module
+            WHERE formation_id = :fid AND module_id = :mid
+            LIMIT 1";
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute(['fid' => $formationId, 'mid' => $moduleId]);
+    return (bool)$stmt->fetchColumn();
+    }
 }
   
