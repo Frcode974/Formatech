@@ -9,10 +9,12 @@ function h($s) {return htmlspecialchars($s,ENT_QUOTES, 'UTF-8');}
 <head>
     <meta charset="utf-8">
     <title>Formatech Futur</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <header>
+        <img src="assets/logo.png" alt="FormaTech Futur" class="logo">
         <a href="?route=formations">Formations</a> |
         <a href="?route=modules">Modules</a>
 </header>
