@@ -72,6 +72,7 @@ switch ($route)
     echo '</tbody></table>';
     break;
 
+    
 
   case 'modules':
     $pdo = require __DIR__ . '/../config/db.php';
@@ -80,7 +81,7 @@ switch ($route)
     $modules  = $repo->findAll();
     echo '<h1>Liste des modules</h1>';
     echo '<p><a href="?route=module-create">+ Créer un module</a></p>';
-    echo '<p>Nobre de modules : ' . count($modules) . '</p>';
+    echo '<p>Nombre de modules : ' . count($modules) . '</p>';
     if (count($modules) === 0) {
     echo '<p>Aucun module.</p>';
     } else {
@@ -95,6 +96,7 @@ switch ($route)
     echo '</ul>';
     }
     break;
+
 
 
   case 'formation-create' :
@@ -120,6 +122,8 @@ switch ($route)
     echo '<p><a href="?route=formations">Retour à la liste</a></p>';
     break;
 
+
+
   case 'module-create':
     $pdo = require __DIR__ . '/../config/db.php';
     require __DIR__ . '/../src/Repository/ModuleRepository.php';
@@ -143,6 +147,8 @@ switch ($route)
     echo '<p><a href="?route=modules">Retour</a></p>';
     break;
 
+
+
   case 'formation-delete':
     $pdo = require __DIR__ . '/../config/db.php';
     require __DIR__ . '/../src/Repository/FormationRepository.php';
@@ -158,6 +164,7 @@ switch ($route)
     exit;
   
 
+
   case 'module-delete':
     $pdo = require __DIR__ . '/../config/db.php';
     require __DIR__ . '/../src/Repository/ModuleRepository.php';
@@ -171,6 +178,8 @@ switch ($route)
 
     header('Location: ?route=modules');
     exit;
+
+
 
   case 'formation-show':
     $pdo = require __DIR__ . '/../config/db.php';
@@ -232,6 +241,8 @@ switch ($route)
     echo '<p><a href="?route=formations">Retour</a></p>';
     break;
 
+
+
  case 'formation-add-module':
     $pdo = require __DIR__ . '/../config/db.php';
     require __DIR__ . '/../src/Repository/FormationRepository.php';
@@ -250,6 +261,8 @@ switch ($route)
     header('Location: ?route=formation-show&id=' . $formationId);
     exit;
 
+
+
  case 'formation-remove-module':
     $pdo = require __DIR__ . '/../config/db.php';
     require __DIR__ . '/../src/Repository/FormationRepository.php';
@@ -267,6 +280,7 @@ switch ($route)
     exit;
   
   
+
   case 'formation-edit':
     $pdo = require __DIR__ . '/../config/db.php';
     require __DIR__ . '/../src/Repository/FormationRepository.php';
@@ -308,6 +322,8 @@ switch ($route)
     echo '<p><a href="?route=formation-show&id=' . h($id) . '">Annuler</a></p>';
     break;
 
+
+
   case 'module-edit':
     $pdo = require __DIR__ . '/../config/db.php';
     require __DIR__ . '/../src/Repository/ModuleRepository.php';
@@ -342,6 +358,8 @@ switch ($route)
 
     echo '<p><a href="?route=modules">Annuler</a></p>';
     break;
+
+
 
     
     default:
